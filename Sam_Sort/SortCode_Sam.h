@@ -179,8 +179,10 @@ void SortCode_Sam::Initialise() {
   samList->Add(h_dopE_addback_reverseGate_higher);
   h_dopE_addback_reverseGate_middle = new TH1F("h_dopE_addback_reverseGate_middle","Doppler-Corrected Add-Back Energy Reverse Gated between Peaks",10000,0,10000); // Add-Back Energy
   samList->Add(h_dopE_addback_reverseGate_middle);
-  
-  
+  h_dopE_addback_reverseGate_9700keV = new TH1F("h_dopE_addback_reverseGate_9700keV","Doppler-Corrected Add-Back Energy Reverse Gated on 9.7 MeV Peak",10000,0,10000); // Add-Back Energy
+  samList->Add(h_dopE_addback_reverseGate_9700keV);
+  h_dopE_addback_reverseGate_11000keV = new TH1F("h_dopE_addback_reverseGate_11000keV","Doppler-Corrected Add-Back Energy Reverse Gated on 11.0 MeV Peak",10000,0,10000); // Add-Back Energy
+  samList->Add(h_dopE_addback_reverseGate_11000keV);  
   
    h_excite_ringA_4556 = new TH1F("h_excite_ringA_4556","S3:rings0-2 for 4556 keV gamma ray",1500,0,15); // Excitation Energy
   samList->Add(h_excite_ringA_4556);  

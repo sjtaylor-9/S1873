@@ -152,8 +152,8 @@ void FitGammas() {
     // Now fitting gammas from states near/in Gamow window
     // For higher energy gammas, the TIGRESS efficiency is much lower and they are less common so rebinning the data so that the photopeaks are easier to fit
     // ----------------------------------------------------------------------------
-    h_tigress_spec->Rebin(10); // Rebin the histogram to have 10 keV bins
-	h_tigress_spec->GetYaxis()->SetTitle("Counts / 10 keV");
+    h_tigress_spec->Rebin(8); // Rebin the histogram to have 10 keV bins
+	h_tigress_spec->GetYaxis()->SetTitle("Counts / 8 keV");
 
     // 4556 keV gamma uniquely identifies the 7.42 MeV state
     // Fit the 4556 keV peak with a Gaussian function
@@ -424,4 +424,56 @@ void FitGammas() {
     gPad->Update();
     c1->SaveAs("FittedGammas/Doppler_corrected_3740keV.pdf");
     c1->SaveAs("FittedGammas/Doppler_corrected_3740keV.root");
+
+
+    // // 3311 keV peak uniquely identifies the 3.663 MeV state 
+    // h_tigress_spec->GetXaxis()->SetRangeUser(3200, 3400);
+    // TF1 *gaus_fit_3311 = new TF1("gaus_fit_3311", "gaus(0)+pol1(3)", 3280, 3480);
+    // int maxBin_3311 = h_tigress_spec->GetMaximumBin();
+    // double amp_guess_3311 = h_tigress_spec->GetBinContent(maxBin_3311);
+    // double mean_guess_3311 = h_tigress_spec->GetBinCenter(maxBin_3311);
+    // gaus_fit_3311->SetParameter(0, amp_guess_3311); // height of the tallest bin
+    // gaus_fit_3311->SetParameter(1, mean_guess_3311); // energy of the tallest bin
+    // gaus_fit_3311->SetParameter(2, 25);  // initial guess of 25 keV for sigma     
+	// gaus_fit_3311->SetParLimits(1,3290,3340); // Set limits for the mean parameter
+	// gaus_fit_3311->SetParLimits(2, 3, 100); // Set limits for the sigma parameter
+    // gaus_fit_3311->SetParName(0, "Gaus Amp");
+    // gaus_fit_3311->SetParName(1, "Mean");
+    // gaus_fit_3311->SetParName(2, "Sigma");
+    // gaus_fit_3311->SetParName(3, "Bgk Intercept");
+    // gaus_fit_3311->SetParName(4, "Bgk Slope");
+    // h_tigress_spec->Fit(gaus_fit_3311, "R");
+    // gaus_fit_3311->SetLineColor(kRed);
+    // gaus_fit_3311->Draw("same");
+    // h_tigress_spec->GetXaxis()->SetRangeUser(3200, 3400);
+    // gPad->Modified();
+    // gPad->Update();
+    // c1->SaveAs("FittedGammas/Doppler_corrected_3311keV.pdf");
+    // c1->SaveAs("FittedGammas/Doppler_corrected_3311keV.root");
+
+    // 2020 keV peak
+    h_tigress_spec->GetXaxis()->SetRangeUser(1800, 2300);
+    TF1 *gaus_fit_2020 = new TF1("gaus_fit_2020", "gaus(0)+pol1(3)", 1920, 2100);
+    int maxBin_2020 = h_tigress_spec->GetMaximumBin();
+    double amp_guess_2020 = h_tigress_spec->GetBinContent(maxBin_2020);
+    double mean_guess_2020 = h_tigress_spec->GetBinCenter(maxBin_2020);
+    gaus_fit_2020->SetParameter(0, amp_guess_2020); // height of the tallest bin
+    gaus_fit_2020->SetParameter(1, mean_guess_2020); // energy of the tallest bin
+    gaus_fit_2020->SetParameter(2, 25);  // initial guess of 25 keV for sigma     
+	gaus_fit_2020->SetParLimits(1,2000,2040); // Set limits for the mean parameter
+	gaus_fit_2020->SetParLimits(2, 3, 100); // Set limits for the sigma parameter
+    gaus_fit_2020->SetParName(0, "Gaus Amp");
+    gaus_fit_2020->SetParName(1, "Mean");
+    gaus_fit_2020->SetParName(2, "Sigma");
+    gaus_fit_2020->SetParName(3, "Bgk Intercept");
+    gaus_fit_2020->SetParName(4, "Bgk Slope");
+    h_tigress_spec->Fit(gaus_fit_2020, "R");
+    gaus_fit_2020->SetLineColor(kRed);
+    gaus_fit_2020->Draw("same");
+    h_tigress_spec->GetXaxis()->SetRangeUser(1800, 2300);
+    gPad->Modified();
+    gPad->Update();
+    c1->SaveAs("FittedGammas/Doppler_corrected_2020keV.pdf");
+    c1->SaveAs("FittedGammas/Doppler_corrected_2020keV.root");
+
 }

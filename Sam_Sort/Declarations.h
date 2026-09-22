@@ -68,7 +68,7 @@ TH1F *F_dopE_addback_gated, *F_excite_pid_gated;
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 // S3-TIG-EMMA:
-TH1F *h_excite_gamma_gate, *h_lab_ang_gamma_gate, *h_dopE_addback_gated, *h_dopE_addback_reverseGate_higher, *h_dopE_addback_reverseGate_lower, *h_dopE_addback_reverseGate_middle, *h_dopE_addback_fluorine, *h_lab_ang_Ex7420keV, *h_s3emmatof, *h_tigemmatof, *h_lab_ang_Ex8155keV, *h_lab_ang_Ex4433keV, *h_excite_pid_gated_DL_corr, *h_excite_pid_gated_DL_tLiF_corr;
+TH1F *h_excite_gamma_gate, *h_lab_ang_gamma_gate, *h_dopE_addback_gated, *h_dopE_addback_reverseGate_higher, *h_dopE_addback_reverseGate_lower, *h_dopE_addback_reverseGate_middle, *h_dopE_addback_fluorine, *h_lab_ang_Ex7420keV, *h_s3emmatof, *h_tigemmatof, *h_lab_ang_Ex8155keV, *h_lab_ang_Ex4433keV, *h_excite_pid_gated_DL_corr, *h_excite_pid_gated_DL_tLiF_corr, *h_dopE_addback_reverseGate_9700keV, *h_dopE_addback_reverseGate_11000keV;
 TH2F *h_excite_v_dopE_addback, *h_excite_v_dopE_addback_fluorine, *h_addE_tof, *h_icSumVSi_gated;
 TH1F *h_s3_E, *h_s3_E_DL_corr, *h_s3_E_DL_tLiF_corr;
 TH2F *h_excite_s3_E;

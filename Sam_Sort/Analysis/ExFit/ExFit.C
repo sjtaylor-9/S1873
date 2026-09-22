@@ -39,18 +39,19 @@ void ExFit() {
     TCanvas *c1 = new TCanvas("Ex", "S3 excitation energy", 800, 600);
     h_excite->Draw();
     h_excite->GetXaxis()->SetTitle("Energy [MeV]");
-	h_excite->Rebin(12);  // Rebin the excitation energy to bin widths comparable to the excitation energy resolution (~125 keV)
+	h_excite->Rebin(12);  // Rebin the excitation energy to bin widths comparable to the excitation energy resolution (~120 keV)
     h_excite->GetYaxis()->SetTitle("Counts / 120 keV");
 
     // ----------------------------------------------------------------------------
     // Populated states and experimental resolution in the excitation energy
     // ----------------------------------------------------------------------------
-    std::vector<double> populated_states = {2.866, 3.735, 4.433, 5.334, 5.431, 6.033, 
-                                            7.362, 7.42, 7.982, 8.155,
+    std::vector<double> populated_states = {0.35, 1.745, 2.788, 2.794, 2.866, 3.735, 4.433, 
+                                            5.334, 5.431, 6.033, 
+                                            7.362, 7.42, 7.960, 7.982, 8.155,
                                             //2.794, 4.526, 4.725, 5.549, 5.822, // States that I have not yet confirmed are populated but are seen Angus 2025
                                             //7.47, 7.559, 7.602, 7.619, 7.655, 7.74, 7.82, 7.96, 7.98, 8.009, 8.069, 8.146, 8.16 // States that I have not yet confirmed are populated but are seen in Hammache 2024
                                         };
-    double ex_res = 0.125; // MeV
+    double ex_res = 0.120; // MeV
     
     // ----------------------------------------------------------------------------
     // Fit range definition
@@ -116,7 +117,7 @@ void ExFit() {
         fitFunc->SetParameter(i, counts); // Initial amplitude guess = bin content at the fixed mean
         fitFunc->SetParLimits(            
             i,
-            0.5 * counts,
+            0.1 * counts,
             1.20 * counts
         );
         // --------------------------------------------------------
@@ -153,13 +154,14 @@ void ExFit() {
         kSpring-7,
         kViolet,
         kYellow,
-        // kBlack,
-        // kBlack,
-        // kBlack,
-        // kBlack,
-        // kBlack,
-        // kGray+2,
-        // kGray+2,
+        kTeal + 1,
+        kRed - 4,
+        kMagenta + 6,
+        kCyan + 7,
+        kBlue - 3,
+        kYellow + 4,
+        kGray+2,
+        kSpring
         // kGray+2,
         // kGray+2,
         // kGray+2,
@@ -226,4 +228,6 @@ void ExFit() {
         }
 
         c1->SaveAs("FittedEx.pdf");
+        c1->SaveAs("FittedEx.root");
+
 }

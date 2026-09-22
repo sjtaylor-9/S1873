@@ -554,7 +554,6 @@ void SortCode_Sam::SortData(char const * afile, char const * calfile, char const
 										if (gamma.dopE > 3351.89 && gamma.dopE < 3456.11) { // 3 sigma
 											h_excite_PIdgated_3400keVgated->Fill(DL_and_t_in_LiF_corr_excite);
 										}
-
 										
 										// Reverse gates
 										if (DL_and_t_in_LiF_corr_excite > 7.180 && DL_and_t_in_LiF_corr_excite < 7.460) {
@@ -565,6 +564,12 @@ void SortCode_Sam::SortData(char const * afile, char const * calfile, char const
 										}
 										if (DL_and_t_in_LiF_corr_excite > 7.460 && DL_and_t_in_LiF_corr_excite < 7.911) {
 											h_dopE_addback_reverseGate_middle->Fill(gamma.dopE);	//Reverse gate 2
+										}
+										if (DL_and_t_in_LiF_corr_excite > 9 && DL_and_t_in_LiF_corr_excite < 10) {
+											h_dopE_addback_reverseGate_9700keV->Fill(gamma.dopE);
+										}
+										if (DL_and_t_in_LiF_corr_excite > 10.1 && DL_and_t_in_LiF_corr_excite < 12) {
+											h_dopE_addback_reverseGate_11000keV->Fill(gamma.dopE);
 										}
 
 									//if (gamma.dopE > 4528.0 && gamma.dopE < 4584.0) { //Two sigma

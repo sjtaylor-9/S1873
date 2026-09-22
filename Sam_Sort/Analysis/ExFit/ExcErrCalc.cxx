@@ -111,7 +111,7 @@ void PlotExcErr(
   graph->SetMarkerStyle(22);
   graph->SetMarkerSize(2);
   graph->SetMarkerColor(kGreen+2);
-  graph->SetTitle(" ; Measured Triton Energy [keV]; Excitation Energy Sigma [MeV]");
+  graph->SetTitle(" ; Measured Triton Energy [keV]; Energy uncertainty [MeV]");
   graph->GetYaxis()->CenterTitle();
   graph->GetXaxis()->CenterTitle();
   graph->GetYaxis()->SetRangeUser(0.01, 0.03);
@@ -143,7 +143,7 @@ void PlotExcErr(
   graphMax->Draw("AP");
   graphMax->SetTitle(Form("Ring %d, %.1f degrees", 23, s3Theta[23]*r2d));
   graphMax->GetYaxis()->SetRangeUser(0.00, 0.2);
-  graphMax->SetTitle(Form("Ring %d, %.1f degrees ; Measured Triton Energy [keV]; Excitation Energy Sigma [MeV]", 23, s3Theta[23]*r2d));
+  graphMax->SetTitle(Form("Ring %d, %.1f degrees ; Measured Triton Energy [keV]; Energy uncertainty [MeV]", 23, s3Theta[23]*r2d));
   graphMax->GetYaxis()->CenterTitle();
   graphMax->GetXaxis()->CenterTitle();
   TGraph* graphTAComp = new TGraph(tritonE.size(), tritonE.data(), exErrTA.at(23).data());
@@ -163,7 +163,7 @@ void PlotExcErr(
   graphThetaComp->SetMarkerColor(kBlue+1);
 
   TLegend *leg2 = new TLegend(0.55, 0.65, 0.85, 0.85);
-  leg2->AddEntry(graphMax,"Total Ex Uncertainty","p");
+  leg2->AddEntry(graphMax,"Excitation Energy Uncertainty","p");
   leg2->AddEntry(graphTAComp,"Beam Energy Component","p");
   leg2->AddEntry(graphTbComp,"Triton Energy Component","p");
   leg2->AddEntry(graphThetaComp,"Triton Angle Component","p");

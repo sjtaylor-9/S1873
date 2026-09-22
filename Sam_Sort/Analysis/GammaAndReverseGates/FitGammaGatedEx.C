@@ -119,7 +119,7 @@ void FitGammaGatedEx() {
     gaus_fit_1120->SetParameter(0, amp_guess_1120); // height of the tallest bin
     gaus_fit_1120->SetParameter(1, mean_guess_1120); // energy of the tallest bin
     gaus_fit_1120->SetParameter(2, 0.025);  // initial guess of 25 keV for sigma     
-	gaus_fit_1120->SetParLimits(1,2,3); // Set limits for the mean parameter
+	gaus_fit_1120->SetParLimits(1,2.4,3.2); // Set limits for the mean parameter
 	gaus_fit_1120->SetParLimits(2, 0.001, 0.400); // Set limits for the sigma parameter to be between 1 and 100 keV
     gaus_fit_1120->SetParName(0, "Gaus Amp");
     gaus_fit_1120->SetParName(1, "Mean");
@@ -142,14 +142,14 @@ void FitGammaGatedEx() {
 	h_excite_PIdgated_2516keVgated->GetYaxis()->SetTitle("Counts / 50 keV");
     // Fitting the excitation energy
     h_excite_PIdgated_2516keVgated->GetXaxis()->SetRangeUser(1,5);
-    TF1 *gaus_fit_2516 = new TF1("gaus_fit_2516", "gaus(0)+pol1(3)", 2.0, 3.0);
+    TF1 *gaus_fit_2516 = new TF1("gaus_fit_2516", "gaus(0)+pol1(3)", 2.0, 3.5);
     int maxBin_2516 = h_excite_PIdgated_2516keVgated->GetMaximumBin();
     double amp_guess_2516 = h_excite_PIdgated_2516keVgated->GetBinContent(maxBin_2516);
     double mean_guess_2516 = h_excite_PIdgated_2516keVgated->GetBinCenter(maxBin_2516);
     gaus_fit_2516->SetParameter(0, amp_guess_2516); // height of the tallest bin
     gaus_fit_2516->SetParameter(1, mean_guess_2516); // energy of the tallest bin
     gaus_fit_2516->SetParameter(2, 0.025);  // initial guess of 25 keV for sigma     
-	gaus_fit_2516->SetParLimits(1,2,3); // Set limits for the mean parameter
+	gaus_fit_2516->SetParLimits(1,2.4,3.2); // Set limits for the mean parameter
 	gaus_fit_2516->SetParLimits(2, 0.001, 0.400); // Set limits for the sigma parameter to be between 1 and 400 keV
     gaus_fit_2516->SetParName(0, "Gaus Amp");
     gaus_fit_2516->SetParName(1, "Mean");
@@ -191,4 +191,86 @@ void FitGammaGatedEx() {
     gaus_fit_3745->Draw("same");
     c6->SaveAs("FittedGammaGatedEx/Ex_3745keV_gamma_gated.pdf");
     c6->SaveAs("FittedGammaGatedEx/Ex_3745keV_gamma_gated.root");
+
+
+    // Excitation energy with 351 keV gamma gate
+    TCanvas *c7 = new TCanvas("c6", "Excitation energy, 351 keV gamma gated", 800, 600);
+    TH1F *h_excite_PIdgated_351keVgated = (TH1F*)dir->Get("h_excite_PIdgated_351keVgated");
+    h_excite_PIdgated_351keVgated->Draw();
+    h_excite_PIdgated_351keVgated->Rebin(5);
+    h_excite_PIdgated_351keVgated->GetXaxis()->SetTitle("Excitation energy [MeV]");
+	h_excite_PIdgated_351keVgated->GetYaxis()->SetTitle("Counts / 50 keV");
+    // Fitting the excitation energy
+    h_excite_PIdgated_351keVgated->GetXaxis()->SetRangeUser(0,2);
+    TF1 *gaus_fit_351 = new TF1("gaus_fit_351", "gaus(0)+pol1(3)", 0, 1);
+    int maxBin_351 = h_excite_PIdgated_351keVgated->GetMaximumBin();
+    double amp_guess_351 = h_excite_PIdgated_351keVgated->GetBinContent(maxBin_351);
+    double mean_guess_351 = h_excite_PIdgated_351keVgated->GetBinCenter(maxBin_351);
+    gaus_fit_351->SetParameter(0, amp_guess_351); // height of the tallest bin
+    gaus_fit_351->SetParameter(1, mean_guess_351); // energy of the tallest bin
+    gaus_fit_351->SetParameter(2, 0.025);  // initial guess of 25 keV for sigma     
+	gaus_fit_351->SetParLimits(1,0.25,0.4); // Set limits for the mean parameter
+	gaus_fit_351->SetParLimits(2, 0.001, 0.400); // Set limits for the sigma parameter to be between 1 and 400 keV
+    gaus_fit_351->SetParName(0, "Gaus Amp");
+    gaus_fit_351->SetParName(1, "Mean");
+    gaus_fit_351->SetParName(2, "Sigma");
+    gaus_fit_351->SetParName(3, "Bgk Intercept");
+    gaus_fit_351->SetParName(4, "Bgk Slope");
+    h_excite_PIdgated_351keVgated->Fit(gaus_fit_351, "R");
+    gaus_fit_351->SetLineColor(kRed);
+    gaus_fit_351->Draw("same");
+    c7->SaveAs("FittedGammaGatedEx/Ex_351keV_gamma_gated.pdf");
+    c7->SaveAs("FittedGammaGatedEx/Ex_351keV_gamma_gated.root");
+
+
+    // Excitation energy with 5080/5093 keV gamma gate
+    TCanvas *c8 = new TCanvas("c8", "Excitation energy, 5080/5093 keV gamma gated", 800, 600);
+    TH1F *h_excite_PIdgated_5080_5093keVgated = (TH1F*)dir->Get("h_excite_PIdgated_5080_5093keVgated");
+    h_excite_PIdgated_5080_5093keVgated->Draw();
+    h_excite_PIdgated_5080_5093keVgated->Rebin(12);
+    h_excite_PIdgated_5080_5093keVgated->GetXaxis()->SetTitle("Excitation energy [MeV]");
+	h_excite_PIdgated_5080_5093keVgated->GetYaxis()->SetTitle("Counts / 120 keV");
+    // Fitting the excitation energy
+    h_excite_PIdgated_5080_5093keVgated->GetXaxis()->SetRangeUser(4,10);
+    TF1 *gaus_fit_5080 = new TF1("gaus_fit_5080", "gaus(0)+pol1(3)", 4.9, 5.6);
+    int maxBin_5080 = h_excite_PIdgated_5080_5093keVgated->GetMaximumBin();
+    double amp_guess_5080 = h_excite_PIdgated_5080_5093keVgated->GetBinContent(maxBin_5080);
+    double mean_guess_5080 = h_excite_PIdgated_5080_5093keVgated->GetBinCenter(maxBin_5080);
+    gaus_fit_5080->SetParameter(0, amp_guess_5080); // height of the tallest bin
+    gaus_fit_5080->SetParameter(1, mean_guess_5080); // energy of the tallest bin
+    gaus_fit_5080->SetParameter(2, 0.25);  // initial guess of 125 keV for sigma     
+	//aus_fit_5080->SetParLimits(1,5.1,5.6); // Set limits for the mean parameter
+	//gaus_fit_5080->SetParLimits(2, 0.001, 0.700); // Set limits for the sigma parameter to be between 1 and 400 keV
+    gaus_fit_5080->SetParName(0, "Gaus Amp");
+    gaus_fit_5080->SetParName(1, "Mean");
+    gaus_fit_5080->SetParName(2, "Sigma");
+    gaus_fit_5080->SetParName(3, "Bgk Intercept");
+    gaus_fit_5080->SetParName(4, "Bgk Slope");
+    h_excite_PIdgated_5080_5093keVgated->Fit(gaus_fit_5080, "R");
+    gaus_fit_5080->SetLineColor(kRed);
+    gaus_fit_5080->Draw("same");
+    c8->SaveAs("FittedGammaGatedEx/Ex_5080keV_gamma_gated.pdf");
+    c8->SaveAs("FittedGammaGatedEx/Ex_5080keV_gamma_gated.root");
+    // Fitting the excitation energy
+    h_excite_PIdgated_5080_5093keVgated->GetXaxis()->SetRangeUser(4,10);
+    TF1 *gaus_fit_5093 = new TF1("gaus_fit_5093", "gaus(0)+pol1(3)", 7.7, 8.2);
+    int maxBin_5093 = h_excite_PIdgated_5080_5093keVgated->GetMaximumBin();
+    double amp_guess_5093 = h_excite_PIdgated_5080_5093keVgated->GetBinContent(maxBin_5093);
+    double mean_guess_5093 = h_excite_PIdgated_5080_5093keVgated->GetBinCenter(maxBin_5093);
+    gaus_fit_5093->SetParameter(0, amp_guess_5093); // height of the tallest bin
+    gaus_fit_5093->SetParameter(1, mean_guess_5093); // energy of the tallest bin
+    gaus_fit_5093->SetParameter(2, 0.25);  // initial guess of 125 keV for sigma     
+	gaus_fit_5093->SetParLimits(1,7.85,8.2); // Set limits for the mean parameter
+	gaus_fit_5093->SetParLimits(2, 0.001, 0.400); // Set limits for the sigma parameter to be between 1 and 400 keV
+    gaus_fit_5093->SetParName(0, "Gaus Amp");
+    gaus_fit_5093->SetParName(1, "Mean");
+    gaus_fit_5093->SetParName(2, "Sigma");
+    gaus_fit_5093->SetParName(3, "Bgk Intercept");
+    gaus_fit_5093->SetParName(4, "Bgk Slope");
+    h_excite_PIdgated_5080_5093keVgated->Fit(gaus_fit_5093, "R");
+    gaus_fit_5093->SetLineColor(kRed);
+    gaus_fit_5093->Draw("same");
+    c8->SaveAs("FittedGammaGatedEx/Ex_5093keV_gamma_gated.pdf");
+    c8->SaveAs("FittedGammaGatedEx/Ex_5093keV_gamma_gated.root");
+
 }
