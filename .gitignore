@@ -20,6 +20,7 @@ Sam_Sort/SortData_Sam
 Sam_Sort/Analysis/S3DeadLayer/S3DeadLayer
 Sam_Sort/Analysis/S3DeadLayer/SectorSegmentation/S3SectorDeadLayer
 Sam_Sort/Analysis/ExFit/ExcErrCalc
+Sam_Sort/Analysis/ExFit/ExFit
 Calibrations/GammaCalibration/GammaSort
 Calibrations/AlphaCalibration/S3_triple_alpha_calibration
 Calibrations/S3PosOffset/HitMap_XY
