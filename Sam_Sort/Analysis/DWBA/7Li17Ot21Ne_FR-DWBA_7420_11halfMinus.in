@@ -1,0 +1,94 @@
+7Li(17O,t)21Ne FR-DWBA alpha transfer to 7.42 MeV 11/2- state
+NAMELIST
+ &FRESCO hcm=0.05 rmatch=40 rintp=0.05 hnl=0.05 centre=-2.33 rnl=13.35
+ 	 jtmin=0 jtmax=40 absend=-1.0
+	 thmin=0 thmax=180 thinc=1 cutl=-3.6
+	 it0=1 iter=1 iblock=1 nnu=40 wdisk=1
+	 chans=1 smats=0 xstabl=1
+	 elab(1:1)=28.8 /
+
+ &PARTITION namep='7Li' massp=7.0160 zp=3 namet='17O' masst=16.9991 zt=8 nex=1 /
+ &STATES jp=1.5 copyp=0 bandp=-1 ep=0.0000 cpot=1 jt=2.5 copyt=0 bandt=+1 et=0.0000 /
+
+ ! Q = Q0 - Ex (Q0 = 4.88031 MeV) -----> qval paramter is the ground state Q-value
+ ! Ex = 7.42 MeV with Jpi = 11/2-
+ &PARTITION namep='triton' massp=3.0160 zp=1 namet='21Ne' masst=20.9938 zt=10 nex=1 qval=4.88031 /
+ &STATES jp=0.5 copyp=0 bandp=+1 ep=0.0000 cpot=2 jt=5.5 copyt=0 bandt=-1 et=7.42 /
+ &partition /
+
+ ! =============== Xu 2018 DOI: https://doi.org/10.1103/PhysRevC.97.014615 ================ !
+ ! kp1 is the entrance channel OMP. This is the 17O + 7Li elastic scattering interaction.
+ 
+ ! V = Vv * fws + i[Wv * fws + Ws * fws] + Vc	<--- In Xu 2018 the depths of the real volume and imaginary volume and surface potentials are of shape Woods-Saxon
+ ! shape = 0 (not explicitly defined so defaults to 0 i.e. Woods-Saxon)
+ ! type = 0 ---> Coulomb potential
+ ! type = 1 ---> Central potential (volume term)
+ ! type = 2 ---> Surface potential
+ ! p1-p3 are real parameters and p4-p6 are imaginary parameters. Both are in format of potential depth, reduced radius of potential, and diffuseness.
+ 
+ &POT kp=1 at=17.000 rc=1.802 /
+ &POT kp=1 type=1 p1=180.404 p2=1.188 p3=0.852 p4=20.0366 p5=1.593 p6=0.598 /
+ &POT kp=1 type=2 p4=36.906 p5=1.182 p6=0.869 /
+ ! ======================================================================================== !
+ 
+ ! ============= GDP08 OMP DOI: http://dx.doi.org/10.1103/PhysRevC.79.024615 ============== !
+ ! kp2 is the exit channel OMP. This is the 21Ne + t interaction.
+ 
+ ! In Pang 2009 OMP is defined as: U = Vv * fws + i(Wv * fws + Ws * d/dr fws) + (Vso + iWso) * d/dr fws + Vc
+ ! Real and imaginary volume (type = 1) are Woods-Saxon potentials (shape = 0)
+ 
+ ! *** This potential has to be adjusted for the triton energy *** !
+
+ &POT kp=2 at=21.000 rc=1.2835 /
+ &POT kp=2 type=1 p1=118.544 p2=1.126 p3=0.82 p4=1.80019 p5=1.2629 p6=0.84 /
+ &POT kp=2 type=2 p4=14.1432 p5=1.2629 p6= 0.84 /
+ ! ======================================================================================== !
+
+ ! ============ K Kubo 1974 DOI: https://doi.org/10.1016/0375-9474(74)90557-0 ============= !
+ ! kp3 is the binding potential for the alpha + t clusters in the 7Li projectile
+ ! Binding potentials are purely real since no absorption occurs due to this interaction
+
+ ! Used by Hammache 2024 and in Jen's thesis
+ &POT kp=3 at=4.0 rc=2.05 /
+ &POT kp=3 type=1 p1=91.2 p2=2.05 p3=0.7 /
+ ! ======================================================================================== !
+ 
+ ! ========= V Avrigeanu 2014 DOI: http://dx.doi.org/10.1103/PhysRevC.90.044612 =========== !
+ ! kp4 is the binding potential for the 17O + alpha clusters in the 21 Ne recoil
+ ! Binding potentials are purely real since no absorption occurs due to this interaction
+
+ &POT kp=4 at=17 rc=1.3 /
+ &POT kp=4 type=1 p1=50 p2=1.322 p3=0.6439 /
+ ! ======================================================================================== !
+
+ &pot /
+
+ ! ic1 -----> core
+ ! ic2 -----> composite
+ ! in=1 -----> projectile
+ ! in=2 -----> target
+ ! kbpot links to the kp index kp in the potential namelist. This determines which potential binds this state
+ ! kbpot = 3 -> kp = 3 -----> a + t overlap
+ ! kbpot = 4 -> kp = 4 -----> 17O + a overlap in 21Ne ground state
+ ! Separation energy (be):
+ ! 		- be is the separation energy of the alpha from the composite nucleus (7Li or 21Ne)
+ !		- Setting isc=1 rescales the depth of the central parts of the potential to reproduce the alpha separation energy.
+ ! 		- be = S*(alpha) = S0(alpha) - Ex (Binding energy of the alpha to the 17O core in the 21Ne excited state is equal to the alpha separation energy of 21Ne - excitation energy)
+ !		- The 7.42 MeV state is unbound so must use weakly bound approximation  
+ &OVERLAP kn1=2  ic1=1 ic2=2 in=2 nn=5 l=3 sn=0.0 j=3 kbpot=4 be=0.01 isc=1 / 			! 17O + 4He overlap
+ &OVERLAP kn1=1  ic1=2 ic2=1 in=1 nn=1 l=1 sn=0.0 j=1 kbpot=3 be=2.468 isc=1 ipc=3 / 	! t + 4He overlap [7Li #1] [3H # 1]
+ &overlap /
+
+ ! kind = 7 -----> Finite-Range calculation
+ ! For finite-range transfer couplings: 
+ ! 		ip1=0 --> post 	
+ ! 		ip1=1 --> prior
+ ! 		ip2=0 --> no remnant
+ !		ip2=1 --> full real remnant
+ ! 		ip2=2 --> full complex remnant
+ ! ip3 denotes index of core-core interaction (17O + t). ip3=0 --> use the OMP for first pair of excited states in partition of projectile core
+ &COUPLING icto=-2 icfrom=1 kind=7 ip1=0 ip2=0 ip3=0 /
+   &cfp in=1 ib=1 ia=1 kn=1 a=1.0 /						! in=1 for projectile overlap (i.e. a+t overlap in 7Li). a+t overlap spectroscopic factor set to 1 (M Pellegreti 2008 DOI: http://dx.doi.org/10.1103/PhysRevC.77.042801)
+   &cfp in=2 ib=1 ia=1 kn=2 a=0.50 /
+   &cfp /
+ &coupling /
