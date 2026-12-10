@@ -6,9 +6,10 @@ CalibratedTrees/
 UncalibratedTrees/
 MidasFiles/
 MidasFiles_2019/
+BranchFiles/
 
 # Ignore unused files
-Sam_Sort/newSortCode/
+Sam_Sort/OnlineSortCode/
 Sam_Sort/Analysis/Ring_energy_vs_sector_energy*
 Calibrations/S3PosOffset/S3HitMap/
 Calibrations/S3PosOffset/ZoffsetOutputs/
@@ -17,10 +18,14 @@ Calibrations/AlphaCalibration/Triple_alpha_plots/CamCalibrationFIle/
 
 # Ignore executable files
 Sam_Sort/SortData_Sam
+Sam_Sort/SortDataIntoBranches
+Sam_Sort/MakePlotsSam_v2
 Sam_Sort/Analysis/S3DeadLayer/S3DeadLayer
 Sam_Sort/Analysis/S3DeadLayer/SectorSegmentation/S3SectorDeadLayer
 Sam_Sort/Analysis/ExFit/ExcErrCalc
 Sam_Sort/Analysis/ExFit/ExFit
+Sam_Sort/Analysis/DWBA/OMP*
+Sam_Sort/Analysis/RecoilAngleGate/RecoilAngles
 Calibrations/GammaCalibration/GammaSort
 Calibrations/AlphaCalibration/S3_triple_alpha_calibration
 Calibrations/S3PosOffset/HitMap_XY
@@ -33,7 +38,6 @@ Calibrations/CalibFileSetup/MyCalibrations/AlphaCalibrations/Alphacal
 Calibrations/CalibFileSetup/MyCalibrations/SSBCalibrations/SSBCal
 Calibrations/CalibFileSetup/MyCalibrations/TIGRESSCalibrations/Calibrate
 
-
 # Ignore output files
 *.root
 *.pdf
@@ -44,3 +48,6 @@ Calibrations/CalibFileSetup/MyCalibrations/TIGRESSCalibrations/Calibrate
 
 # Ignore nfs files
 .nfs*
+
+# Ignore AutoDict
+AutoDict*
